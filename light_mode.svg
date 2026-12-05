@@ -19,15 +19,15 @@ text, tspan {white-space: pre;}
 <rect width="985px" height="530px" fill="#f6f8fa" rx="15"/>
 <text x="25" y="30" fill="#24292f">
 <tspan x="25" y="41">terry@kim</tspan> ———————————————————————————————————————————————————————————————————————————————————————
-<tspan x="25" y="66" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">Windows 11, Samsung S7</tspan>
-<tspan x="25" y="86" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ......................... </tspan><tspan class="value">VSCode 1.97.0</tspan>
+<tspan x="25" y="66" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">Windows 11, Redmi Note 13</tspan>
+<tspan x="25" y="86" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Visual Studio Code</tspan>
 <tspan x="25" y="126">- Languages</tspan> ——————————————————————————————————
 <tspan x="25" y="146" class="cc">. </tspan><tspan class="key">Programming</tspan>:<tspan class="cc"> ... </tspan><tspan class="value">Python, JavaScript, Node.js</tspan>
 <tspan x="25" y="166" class="cc">. </tspan><tspan class="key">Web</tspan>:<tspan class="cc"> ....... </tspan><tspan class="value">HTML, CSS, JSON, Astro, Next.js</tspan>
 <tspan x="25" y="186" class="cc">. </tspan><tspan class="key">Real</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">English, Korean</tspan>
 <tspan x="25" y="226">- Hobbies</tspan> ————————————————————————————————————
 <tspan x="25" y="246" class="cc">. </tspan><tspan class="key">Software</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">Chrome Extensions, NPM</tspan>
-<tspan x="25" y="266" class="cc">. </tspan><tspan class="key">Real</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">Piano, Guitar, Origami</tspan>
+<tspan x="25" y="266" class="cc">. </tspan><tspan class="key">Real</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">Piano, Guitar, Clarinet</tspan>
 <tspan x="25" y="306">- Contact</tspan> ————————————————————————————————————
 <tspan x="25" y="326" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">theterryaki@gmail.com</tspan>
 <tspan x="25" y="346" class="cc">. </tspan><tspan class="key">Github</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">@realyoterry</tspan>
@@ -42,7 +42,7 @@ text, tspan {white-space: pre;}
 <rect x="520" y="60" width="430" height="383" fill="#c5cad1" stroke="#444647" stroke-width="1" rx="10"/>
 <text x="540" y="80" fill="#c9d1d9">
     <tspan x="540" y="93" class="key" font-size="17px">Hello there!</tspan>
-    <tspan x="540" y="130" class="value">I'm Terry Kim, a student who loves</tspan>
+    <tspan x="540" y="130" class="value">I'm Terry, a student who loves</tspan>
     <tspan x="540" y="150" class="value">creating fun and useful projects like</tspan>
     <tspan x="540" y="170" class="value">NPM packages, Chrome extensions, and</tspan>
     <tspan x="540" y="190" class="value">more. I specialize in Node.js, always</tspan>
