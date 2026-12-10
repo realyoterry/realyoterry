@@ -7,7 +7,8 @@ import time
 import hashlib
 
 
-HEADERS = {'authorization': 'token '+ os.getenv('ACCESS_TOKEN')}
+ACCESS_TOKEN = os.getenv('ACCESS_TOKEN')
+HEADERS = {'authorization': f'token {ACCESS_TOKEN}'} if ACCESS_TOKEN else {}
 USER_NAME = os.getenv('USER_NAME')
 QUERY_COUNT = {'user_getter': 0, 'follower_getter': 0, 'graph_repos_stars': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
 
@@ -16,6 +17,8 @@ def format_plural(unit):
 
 
 def simple_request(func_name, query, variables):
+    if not ACCESS_TOKEN:
+        raise RuntimeError('ACCESS_TOKEN is required to query GitHub GraphQL.')
     request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables':variables}, headers=HEADERS)
     if request.status_code == 200:
         return request
@@ -344,6 +347,8 @@ def formatter(query_type, difference, funct_return=False, whitespace=0):
 
 
 if __name__ == '__main__':
+    if not USER_NAME:
+        raise RuntimeError('USER_NAME is required to update the README.')
     print('Calculation times:')
     user_data, user_time = perf_counter(user_getter, USER_NAME)
     OWNER_ID, acc_date = user_data
