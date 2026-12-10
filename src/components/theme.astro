@@ -2,30 +2,40 @@
   let theme = localStorage.getItem('lightMode');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-  if (theme === 'true') {
-    document.documentElement.classList.add('dark');
-  }
-
   if (!theme) {
     theme = prefersDark ? 'false' : 'true';
     localStorage.setItem('lightMode', theme);
-    document.documentElement.classList.add('dark');
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  if (theme === 'true') {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+
+  const syncThemeControls = () => {
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
+    const toggleButton = document.getElementById('themeToggle');
 
     if (theme === 'false') {
-        window.dispatchEvent(new CustomEvent('themeChange', { detail: 'dark' }));
-      sunIcon.classList.add('opacity-0');
-      moonIcon.classList.remove('opacity-0');
+      window.dispatchEvent(new CustomEvent('themeChange', { detail: 'dark' }));
+      sunIcon?.classList.add('opacity-0');
+      moonIcon?.classList.remove('opacity-0');
+      toggleButton?.setAttribute('aria-label', 'Switch to light mode');
+      toggleButton?.setAttribute('aria-pressed', 'false');
+    } else {
+      window.dispatchEvent(new CustomEvent('themeChange', { detail: 'light' }));
+      sunIcon?.classList.remove('opacity-0');
+      moonIcon?.classList.add('opacity-0');
+      toggleButton?.setAttribute('aria-label', 'Switch to dark mode');
+      toggleButton?.setAttribute('aria-pressed', 'true');
     }
+  };
 
-    if (theme === 'true') {
-        window.dispatchEvent(new CustomEvent('themeChange', { detail: 'light' }));
-      sunIcon.classList.remove('opacity-0');
-      moonIcon.classList.add('opacity-0');
-    }
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncThemeControls, { once: true });
+  } else {
+    syncThemeControls();
+  }
 </script>

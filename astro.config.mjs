@@ -1,13 +1,21 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
+import autoprefixer from "autoprefixer";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "tailwindcss";
 
 import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-	integrations: [tailwind(), react()],
+	site: 'https://terry.is-a.dev',
+	integrations: [react(), sitemap()],
 	vite: {
+		css: {
+			postcss: {
+				plugins: [tailwindcss(), autoprefixer()],
+			},
+		},
 		resolve: {
 			alias: {
 				'@': '/src',

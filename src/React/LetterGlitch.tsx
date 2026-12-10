@@ -31,7 +31,7 @@ const LetterGlitch = ({ glitchColors = ['#7e5ac4', '#A476FF', '#241a38'], glitch
   const hexToRgb = (hex: string) => {
     const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
 
-    hex = hex.replace(shorthandRegex, (m, r, g, b) => {
+    hex = hex.replace(shorthandRegex, (_match, r, g, b) => {
       return r + r + g + g + b + b;
     });
 
@@ -153,47 +153,76 @@ const LetterGlitch = ({ glitchColors = ['#7e5ac4', '#A476FF', '#241a38'], glitch
     }
   };
 
-  const animate = () => {
-    const now = Date.now();
-    if (now - lastGlitchTime.current >= glitchSpeed) {
-      updateLetters();
-      drawLetters();
-      lastGlitchTime.current = now;
-    }
-
-    if (smooth) {
-      handleSmoothTransitions();
-    }
-
-    animationRef.current = requestAnimationFrame(animate);
-  };
-
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    context.current = canvas.getContext('2d');
+    const canvasContext = canvas.getContext('2d');
+    if (!canvasContext) return;
+
+    context.current = canvasContext;
     resizeCanvas();
-    animate();
+    let isVisible = false;
+    let isAnimating = false;
+    let resizeTimeout: ReturnType<typeof setTimeout>;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let resizeTimeout: NodeJS.Timeout;
+    const animate = () => {
+      const now = Date.now();
+      if (now - lastGlitchTime.current >= glitchSpeed) {
+        updateLetters();
+        drawLetters();
+        lastGlitchTime.current = now;
+      }
 
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        cancelAnimationFrame(animationRef.current as number);
-        resizeCanvas();
-        animate();
-      }, 100);
+      if (smooth) handleSmoothTransitions();
+      animationRef.current = requestAnimationFrame(animate);
     };
 
-    window.addEventListener('resize', handleResize);
+    const stopAnimation = () => {
+      if (animationRef.current !== null) {
+        cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+      }
+      isAnimating = false;
+    };
+
+    const updateAnimation = () => {
+      const shouldAnimate = isVisible && !document.hidden && !reducedMotion.matches;
+      if (shouldAnimate && !isAnimating) {
+        isAnimating = true;
+        lastGlitchTime.current = Date.now();
+        animationRef.current = requestAnimationFrame(animate);
+      } else if (!shouldAnimate) {
+        stopAnimation();
+      }
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(resizeCanvas, 100);
+    });
+    resizeObserver.observe(canvas.parentElement ?? canvas);
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      updateAnimation();
+    });
+    visibilityObserver.observe(canvas);
+
+    const handleVisibilityChange = () => updateAnimation();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    reducedMotion.addEventListener('change', updateAnimation);
 
     return () => {
-      cancelAnimationFrame(animationRef.current!);
-      window.removeEventListener('resize', handleResize);
+      stopAnimation();
+      clearTimeout(resizeTimeout);
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      reducedMotion.removeEventListener('change', updateAnimation);
     };
-  }, [glitchSpeed, smooth]);
+  }, [glitchSpeed, smooth, glitchColors]);
 
   return (
     <div className="relative w-full h-full bg-[#101010] dark:bg-[var(--background)] overflow-hidden">

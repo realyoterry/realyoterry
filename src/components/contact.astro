@@ -15,34 +15,63 @@
 
       <div>
         <form id="contact-form" action="https://formspree.io/f/mdkawvgr" method="POST" class="flex flex-col gap-4">
-          <input type="text" name="from_name" placeholder="Name" required class="px-4 py-2 bg-[var(--dark-transparent)] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]" />
-          <input type="email" name="reply_to" placeholder="Email" required class="px-4 py-2 bg-[var(--dark-transparent)] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]" />
-          <textarea name="message" placeholder="Message" rows="4" required class="px-4 py-2 bg-[var(--dark-transparent)] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"></textarea>
-          <button type="submit" class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 hover:bg-[var(--white-icon-tr)]">Submit</button>
+          <label for="contact-name" class="sr-only">Name</label>
+          <input id="contact-name" type="text" name="from_name" autocomplete="name" placeholder="Name" required class="px-4 py-2 bg-[var(--dark-transparent)] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]" />
+          <label for="contact-email" class="sr-only">Email</label>
+          <input id="contact-email" type="email" name="reply_to" autocomplete="email" placeholder="Email" required class="px-4 py-2 bg-[var(--dark-transparent)] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]" />
+          <label for="contact-message" class="sr-only">Message</label>
+          <textarea id="contact-message" name="message" placeholder="Message" rows="4" required class="px-4 py-2 bg-[var(--dark-transparent)] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"></textarea>
+          <button type="submit" class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 hover:bg-[var(--white-icon-tr)]">Send message</button>
         </form>
 
-        <div id="form-message" class="hidden justify-center items-center mt-4 text-[var(--white)] text-lg">✅ Thank you for your message!</div>
+        <p id="form-message" role="status" aria-live="polite" class="hidden mt-4 text-[var(--white)] text-lg"></p>
       </div>
     </div>
   </div>
 </section>
 
-<script type="module" is:inline>
-  const form = document.getElementById('contact-form');
+<script>
+  import { submitContactMessage } from '../scripts/contact-form.js';
+
+  const formElement = document.getElementById('contact-form');
   const formMessage = document.getElementById('form-message');
+
+  if (!(formElement instanceof HTMLFormElement) || !formMessage) {
+    throw new Error('Contact form markup is missing.');
+  }
+  const form = formElement;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const formData = new FormData(form);
 
-    await fetch(form.action, {
-      method: 'POST',
-      body: formData,
-      headers: { Accept: 'application/json' },
-    });
+    formMessage.textContent = '';
+    formMessage.classList.add('hidden');
+    formMessage.setAttribute('role', 'status');
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+    }
+    form.setAttribute('aria-busy', 'true');
 
-    form.reset();
-    form.style.display = 'none';
-    formMessage.classList.remove('hidden');
+    try {
+      await submitContactMessage(form.action, formData);
+      form.reset();
+      form.hidden = true;
+      formMessage.textContent = 'Thank you for your message!';
+      formMessage.classList.remove('hidden');
+    } catch (error) {
+      console.error('Unable to submit the contact form:', error);
+      formMessage.textContent = 'Your message could not be sent. Please check your connection and try again.';
+      formMessage.setAttribute('role', 'alert');
+      formMessage.classList.remove('hidden');
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send message';
+      }
+    } finally {
+      form.removeAttribute('aria-busy');
+    }
   });
 </script>

@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found | Terry Kim"
+  description="The page you're looking for could not be found."
+  indexable={false}
+>
+  <main id="main-content" class="flex min-h-screen flex-col items-center justify-center gap-6 text-center text-[var(--white)]">
+    <p class="text-lg text-[var(--sec)]">404 error</p>
+    <h1 class="text-5xl font-medium md:text-6xl">Page not found</h1>
+    <p class="max-w-lg text-[var(--white-icon)]">That page does not exist or may have moved.</p>
+    <a
+      href="/"
+      class="rounded-full border border-[var(--white-icon-tr)] bg-[var(--dark-transparent)] px-6 py-3 transition-colors hover:text-[var(--sec)]"
+    >
+      Return to the homepage
+    </a>
+  </main>
+</Layout>

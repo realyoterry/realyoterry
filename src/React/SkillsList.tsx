@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
-const CategoryIcons = {
+const CategoryIcons: Record<string, ReactNode> = {
   'NPM Packages': (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="currentColor" className="w-8 h-8 text-[var(--sec)] opacity-70">
       <path d="M2 38.5h124v43.71H64v7.29H36.44v-7.29H2Zm6.89 36.43h13.78V53.07h6.89v21.86h6.89V45.79H8.89Zm34.44-29.14v36.42h13.78v-7.28h13.78V45.79Zm13.78 7.29H64v14.56h-6.89Zm20.67-7.29v29.14h13.78V53.07h6.89v21.86h6.89V53.07h6.89v21.86h6.89V45.79Z" />
@@ -39,9 +39,16 @@ const SkillsList = () => {
     <div className="text-left pt-3 md:pt-9">
       <h3 className="text-[var(--white)] text-3xl md:text-4xl font-semibold md:mb-6">What I make</h3>
       <ul className="space-y-4 mt-4 text-lg">
-        {Object.entries(skills).map(([category, items]) => (
+        {Object.entries(skills).map(([category, items], index) => (
           <li key={category} className="w-full">
-            <div onClick={() => toggleItem(category)} className="md:w-[400px] w-full bg-[var(--dark-transparent)] rounded-2xl text-left hover:bg-opacity-80 transition-all border border-[var(--white-icon-tr)] cursor-pointer overflow-hidden">
+            <div className="md:w-[400px] w-full bg-[var(--dark-transparent)] text-left hover:bg-opacity-80 transition-all border border-[var(--white-icon-tr)] rounded-2xl overflow-hidden">
+              <button
+                type="button"
+                onClick={() => toggleItem(category)}
+                aria-expanded={openItem === category}
+                aria-controls={`skills-panel-${index}`}
+                className="w-full text-left"
+              >
               <div className="flex items-center gap-3 p-4">
                 {CategoryIcons[category]}
                 <div className="flex items-center gap-2 flex-grow justify-between">
@@ -53,14 +60,15 @@ const SkillsList = () => {
                   </svg>
                 </div>
               </div>
+              </button>
 
-              <div className={`transition-all duration-300 px-4 ${openItem === category ? 'max-h-[500px] pb-4 opacity-100' : 'max-h-0 opacity-0'}`}>
+              <div id={`skills-panel-${index}`} aria-hidden={openItem !== category} className={`overflow-hidden transition-all duration-300 px-4 ${openItem === category ? 'max-h-[500px] pb-4 opacity-100' : 'max-h-0 opacity-0'}`}>
                 <ul className="space-y-2 text-[var(--white-icon)] text-sm">
                   {items.map((item, index) => (
-                    <div key={index} className="flex items-center">
-                      <span className="pl-1">•</span>
-                      <li className="pl-3">{item}</li>
-                    </div>
+                    <li key={index} className="flex items-center">
+                      <span aria-hidden="true" className="pl-1">•</span>
+                      <span className="pl-3">{item}</span>
+                    </li>
                   ))}
                 </ul>
               </div>

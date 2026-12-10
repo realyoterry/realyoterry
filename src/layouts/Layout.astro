@@ -1,9 +1,17 @@
 ---
 interface Props {
   title: string;
+  description?: string;
+  indexable?: boolean;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Terry Kim is a student developer who builds useful, creative software.',
+  indexable = true,
+} = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://terry.is-a.dev');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 
 import ThemeScript from '../components/theme.astro';
 ---
@@ -12,14 +20,36 @@ import ThemeScript from '../components/theme.astro';
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Student Developer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Terry Kim" />
+    <meta name="robots" content={indexable ? 'index, follow' : 'noindex, nofollow'} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Terry Kim',
+      url: new URL('/', siteUrl),
+      jobTitle: 'Student Developer',
+      sameAs: [
+        'https://github.com/realyoterry',
+        'https://stackoverflow.com/users/28885681/terry-kim',
+      ],
+    })} />
     <link rel="preload" href="/fonts/monsterrat.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     <ThemeScript />
   </head>
   <body class="bg-[--background] md:px-48 lg:px-20 px-9">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="grid-overlay"></div>
     <slot />
   </body>
@@ -29,8 +59,6 @@ import ThemeScript from '../components/theme.astro';
   @import 'tailwindcss/base';
   @import 'tailwindcss/components';
   @import 'tailwindcss/utilities';
-
-  @custom-variant dark (&:where(.dark, .dark *));
 
   :root {
     --background: #101010;
@@ -87,6 +115,51 @@ import ThemeScript from '../components/theme.astro';
   *::selection {
     background-color: var(--sec);
     color: var(--background);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 200;
+    transform: translateY(-200%);
+    border-radius: 0.5rem;
+    background: var(--background);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sec);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* Scrollbar styles */

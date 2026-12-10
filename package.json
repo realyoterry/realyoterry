@@ -2,32 +2,39 @@
   "name": "realyoterry",
   "type": "module",
   "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "test": "node --test",
     "astro": "astro",
     "format": "prettier --write src/"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/react": "^4.2.1",
-    "@astrojs/tailwind": "^6.0.0",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.3",
-    "@vercel/speed-insights": "^1.1.0",
-    "astro": "^5.5.3",
-    "firebase": "^11.3.1",
-    "ogl": "^1.0.11",
+    "astro": "7.4.14",
+    "firebase": "^13.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.7.3"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/node": "^22.13.4",
+    "autoprefixer": "^10.4.21",
+    "parse5": "^8.1.1",
     "prettier": "^3.5.1",
     "prettier-plugin-astro": "^0.14.1"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }

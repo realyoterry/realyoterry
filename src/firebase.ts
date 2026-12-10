@@ -1,5 +1,6 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import type { FirebaseApp } from 'firebase/app';
+import type { Auth } from 'firebase/auth';
+import type { Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
@@ -10,7 +11,23 @@ const firebaseConfig = {
   appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
 };
 
-// Prevent re-initialization
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+let appPromise: Promise<FirebaseApp> | undefined;
 
-export const db = getFirestore(app);
+const getFirebaseApp = (): Promise<FirebaseApp> => {
+  if (!appPromise) {
+    appPromise = import('firebase/app').then(({ getApp, getApps, initializeApp }) =>
+      getApps().length ? getApp() : initializeApp(firebaseConfig),
+    );
+  }
+  return appPromise;
+};
+
+export const getFirebaseAuth = async (): Promise<Auth> => {
+  const [app, { getAuth }] = await Promise.all([getFirebaseApp(), import('firebase/auth')]);
+  return getAuth(app);
+};
+
+export const getFirestoreDb = async (): Promise<Firestore> => {
+  const [app, { getFirestore }] = await Promise.all([getFirebaseApp(), import('firebase/firestore')]);
+  return getFirestore(app);
+};

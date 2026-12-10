@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /likes/{counterId} {
+      allow get: if counterId == 'counter';
+      allow update: if counterId == 'counter'
+        && isSignedIn()
+        && resource.data.likes is int
+        && request.resource.data.likes == resource.data.likes + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && !exists(/databases/$(database)/documents/like_votes/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/like_votes/$(request.auth.uid)).data.uid == request.auth.uid;
+      allow list, create, delete: if false;
+    }
+
+    match /like_votes/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/likes/counter).data.likes
+          == get(/databases/$(database)/documents/likes/counter).data.likes + 1;
+      allow list, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

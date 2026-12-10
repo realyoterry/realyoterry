@@ -25,7 +25,7 @@ import LikeButton from '../React/LikeButton.tsx';
                 label: 'Email',
               },
             ].map((link) => (
-              <a href={link.href} target="_blank" class="flex flex-col items-center group" aria-label={link.label}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="flex flex-col items-center group" aria-label={link.label}>
                 <div class="text-[var(--white-icon)] hover:text-[var(--white)]">
                   <div set:html={link.icon} />
                 </div>
@@ -33,7 +33,7 @@ import LikeButton from '../React/LikeButton.tsx';
             ))
           }
         </div>
-        <LikeButton client:load />
+        <LikeButton client:visible />
       </div>
 
       <div class="flex flex-col items-center md:items-start space-y-6">
@@ -64,7 +64,7 @@ import LikeButton from '../React/LikeButton.tsx';
             ].map((tech) => (
               <div class="flex items-center space-x-3">
                 <span class="text-[var(--white-icon)] text-sm">{tech.desc}</span>
-                <a href={tech.url} class="flex items-center space-x-3" target="_blank">
+                <a href={tech.url} class="flex items-center space-x-3" target="_blank" rel="noopener noreferrer">
                   <img id={`footer_${tech.name.toLowerCase()}`} src={tech.icon} alt={tech.alt} class="h-5 w-5 object-contain filter brightness-0 [html:not(.dark)_&]:invert opacity-50" loading="lazy" />
                   <span class="text-[var(--white-icon)] text-sm">{tech.name}</span>
                 </a>
@@ -76,7 +76,7 @@ import LikeButton from '../React/LikeButton.tsx';
 
       <div class="flex flex-col items-center lg:items-start space-y-6">
         <div class="w-full max-w-xs">
-          <iframe style="border-radius:12px; border:0;" id="day6" src="https://open.spotify.com/embed/playlist/6YIU7BjJgrIwNkSdBiu2zO?utm_source=generator&theme=0" class="w-full h-40" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" aria-label="Spotify Embed"></iframe>
+          <iframe style="border-radius:12px; border:0;" id="day6" src="https://open.spotify.com/embed/playlist/6YIU7BjJgrIwNkSdBiu2zO?utm_source=generator&theme=0" class="w-full h-40" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Day6 Spotify playlist"></iframe>
         </div>
       </div>
     </div>
@@ -85,8 +85,8 @@ import LikeButton from '../React/LikeButton.tsx';
       <p class="text-center text-sm text-[var(--white-icon)] space-y-2">
         <span class="block sm:inline">
           Copyright © {new Date().getFullYear()}
-          <a href="https://github.com/realyoterry" class="shiny-sec" target="_blank">Terry Kim</a> and
-          <a href="https://github.com/Gothsec" class="shiny-sec" target="_blank">Oscar Hernandez</a>. All rights reserved.
+          <a href="https://github.com/realyoterry" class="shiny-sec" target="_blank" rel="noopener noreferrer"> Terry Kim</a> and
+          <a href="https://github.com/Gothsec" class="shiny-sec" target="_blank" rel="noopener noreferrer"> Oscar Hernandez</a>. All rights reserved.
         </span>
       </p>
     </div>
@@ -94,13 +94,15 @@ import LikeButton from '../React/LikeButton.tsx';
 </footer>
 
 <script>
-  window.addEventListener('themeChange', (data: CustomEvent) => {
-    const day6 = document.getElementById('day6') as HTMLIFrameElement;
+  window.addEventListener('themeChange', ((event: CustomEvent) => {
+    const day6 = document.getElementById('day6') as HTMLIFrameElement | null;
 
-    if (data.detail === 'dark') {
+    if (!day6) return;
+
+    if (event.detail === 'dark') {
       day6.src = 'https://open.spotify.com/embed/playlist/6YIU7BjJgrIwNkSdBiu2zO?utm_source=generator&theme=0';
     } else {
       day6.src = 'https://open.spotify.com/embed/playlist/6YIU7BjJgrIwNkSdBiu2zO?utm_source=generator&theme=1';
     }
-  });
+  }) as EventListener);
 </script>

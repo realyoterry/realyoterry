@@ -1,6 +1,5 @@
 ---
 const technologies = ['astro', 'react', 'typeScript', 'tailwind', 'node.js', 'HTML5', 'CSS3', 'javaScript', 'git'];
-const loopedTechnologies = [...technologies];
 ---
 
 <div class="relative overflow-hidden py-8">
@@ -11,7 +10,7 @@ const loopedTechnologies = [...technologies];
     <div class="flex animate-scroll gap-12 md:gap-20 flex-nowrap">
       <div class="w-[10px]"></div>
       {
-        loopedTechnologies.map((tech, index) => (
+        technologies.map((tech) => (
           <div class="flex items-center gap-2 group transition-all duration-300">
             <img id={`image_${tech}`} src={`/svg/${tech}.svg`} alt={tech} class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60" width="30" height="30" loading="lazy" />
             <span class="text-lg font-medium text-[var(--white-icon)]">{tech.charAt(0).toUpperCase() + tech.slice(1)}</span>
@@ -23,7 +22,7 @@ const loopedTechnologies = [...technologies];
     <div class="flex animate-scroll gap-12 md:gap-20 flex-nowrap" aria-hidden="true">
       <div class="w-[10px]"></div>
       {
-        loopedTechnologies.map((tech, index) => (
+        technologies.map((tech) => (
           <div class="flex items-center gap-2 group transition-all duration-300">
             <img id={`image1_${tech}`}src={`/svg/${tech}.svg`} alt={tech} class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60" width="30" height="30" loading="lazy" />
             <span class="text-lg font-medium text-[var(--white-icon)]">{tech.charAt(0).toUpperCase() + tech.slice(1)}</span>
@@ -38,8 +37,10 @@ const loopedTechnologies = [...technologies];
   const astroImage = document.getElementById('image_astro') as HTMLImageElement;
   const astroImage1 = document.getElementById('image1_astro') as HTMLImageElement;
 
-  window.addEventListener('themeChange', (event: CustomEvent) => {
-    if (event.detail === 'light') {
+  window.addEventListener('themeChange', (event: Event) => {
+    const themeEvent = event as CustomEvent;
+
+    if (themeEvent.detail === 'light') {
       astroImage.src = '/svg/astrolight.svg';
       astroImage1.src = '/svg/astrolight.svg';
     } else {
