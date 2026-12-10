@@ -246,7 +246,15 @@ def force_close_file(data, cache_comment):
 
 def stars_counter(data):
     total_stars = 0
-    for node in data: total_stars += node['node']['stargazers']['totalCount']
+    for edge in data:
+        repository = edge.get('node')
+        stargazers = repository.get('stargazers') if repository else None
+        total_count = stargazers.get('totalCount') if stargazers else None
+        if not isinstance(total_count, int):
+            name = repository.get('nameWithOwner', 'unknown repository') if repository else 'unknown repository'
+            print(f'Warning: stargazer count unavailable for {name}; skipping it.')
+            continue
+        total_stars += total_count
     return total_stars
 
 
