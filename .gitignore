@@ -27,3 +27,6 @@ firebase-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# pycacahe
+__pycache__/

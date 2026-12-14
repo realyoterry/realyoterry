@@ -1,0 +1,8 @@
+- [] Change favicon
+- [] Change the what I make section dropdowns
+- [] Change the projects displayed
+- [] Change the moon icon in the theme
+- [] Change stack overflow and social buttons
+- [] Stop playlist from changing 
+- [] Update playlist
+- [] Lighting effect when hovered over grid
